@@ -16,6 +16,10 @@ class Poker():
         jugadores = [Jugador(jg) for jg in jugadores]
         print(jugadores)
             
+        #Mostramos los fondos de los jugadores
+        for jg in jugadores:
+            print(f"Fondos del {jg}")
+            jg.mostrar_dinero()
         
         #Creamos la baraja
         baraja = Carta()
@@ -23,6 +27,7 @@ class Poker():
         #TODO : SISTEMA DE APUESTAS
         
         
+    def mano(self):
         
         #Repartimos cartas
         print("Repartiendo cartas...")
@@ -39,6 +44,12 @@ class Poker():
         for jg in jugadores:
             jg.mostrar_hand()
             
+        #mostramos estados
+        for jg in jugadores:
+            jg.mostrar_estado()
+            
+        
+        
         #river
         cartas_mesa = baraja.river()
         #mostramos river
@@ -93,6 +104,12 @@ class Jugador():
         self.dinero=dinero
         #Las cartas que tendra el jugador
         self.hand=[]
+        #para saber si esta jugando
+        #vivo - Tiene fondos y sigue jugando
+        #Muerto - se fue a la chingada y ya no juega ni es considerado
+        #fold - se fue fold de chill
+        self.estado = "vivo"
+        self.ciega = "chica"
     
     #Agregamos una carta a la mano del jugador (la tupla de ("palo",valor)))
     def add(self,carta):
@@ -106,4 +123,17 @@ class Jugador():
         #Salga el name del jugador
         return f"{self.name}"
 
+    #mostrar fondos/dinero
+    def mostrar_dinero(self):
+        print( f"{self.dinero}")
+    #mostramos el estado
+    def mostrar_estado(self):
+        print( f"{self.estado}")
+    #cambiamos estado
+    def cambiar_estadoM(self):
+        self.estado = "muerto"
+    def cambiar_estadoF(self):
+        self.estado = "fold"
+    #TODO: PENSAR EN EL ESTADO VIVO
+    
 Poker()
