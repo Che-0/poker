@@ -1,5 +1,6 @@
-import random 
 
+from jugador import Jugador
+from carta import Carta
 
 class Poker():
     def __init__(self,jugadores=2):
@@ -72,70 +73,10 @@ class Poker():
         
                 
 
-class Carta:
-    def __init__(self):
-        
-        #Creamos la baraja
-        palos = ["Corazones", "Diamantes", "Tréboles", "Picas"]
-        valores = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-        self.baraja = [(palo,valor) for palo in palos for valor in valores]
-        
-        #Con random.shuffle la mezclamos
-        random.shuffle(self.baraja)
-
-    
-    def repartir(self):
-        
-        #eliminamos la ultmia carta de la lista simulando que se repartio
-        return(self.baraja.pop())
-
-    def river(self):
-        
-        #eliminamos las 3 ultimas para sacar el river
-        return [self.baraja.pop() for _ in range(3)]
-        
-    def mostrar(self):
-        print(self.baraja)
 
 
 
-class Jugador():
-    
-    def __init__(self,name="ds",dinero=1000):
-        self.name=name
-        self.dinero=dinero
-        #Las cartas que tendra el jugador
-        self.hand=[]
-        #para saber si esta jugando
-        #vivo - Tiene fondos y sigue jugando
-        #Muerto - se fue a la chingada y ya no juega ni es considerado
-        #fold - se fue fold de chill
-        self.estado = "vivo"
-        self.ciega = "chica"
-    
-    #Agregamos una carta a la mano del jugador (la tupla de ("palo",valor)))
-    def add(self,carta):
-        self.hand.append(carta)
 
-    def mostrar_hand(self):
-        print(self.hand)
-    
-    def __repr__(self):
-        #para que en vez de salir el objeto como <__main__.Jugador object at 0x7f699a35b810>
-        #Salga el name del jugador
-        return f"{self.name}"
 
-    #mostrar fondos/dinero
-    def mostrar_dinero(self):
-        print( f"{self.dinero}")
-    #mostramos el estado
-    def mostrar_estado(self):
-        print( f"{self.estado}")
-    #cambiamos estado
-    def cambiar_estadoM(self):
-        self.estado = "muerto"
-    def cambiar_estadoF(self):
-        self.estado = "fold"
-    #TODO: PENSAR EN EL ESTADO VIVO
     
 Poker()
