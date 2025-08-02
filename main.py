@@ -26,8 +26,10 @@ class Poker():
         
         #TODO : SISTEMA DE APUESTAS
         
+        self.mano(jugadores,baraja)
         
-    def mano(self):
+        
+    def mano(self,jugadores,baraja):
         
         #Repartimos cartas
         print("Repartiendo cartas...")
