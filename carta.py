@@ -3,7 +3,7 @@ class Carta:
     def __init__(self):
         
         #Creamos la baraja
-        palos = ["Corazones", "Diamantes", "Tréboles", "Picas"]
+        palos = ["Corazones", "Diamantes", "Treboles", "Picas"]
         valores = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
         self.baraja = [(palo,valor) for palo in palos for valor in valores]
         

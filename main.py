@@ -1,6 +1,7 @@
 
 from jugador import Jugador
 from carta import Carta
+import jugada
 
 class Poker():
     def __init__(self,jugadores=2):
@@ -45,7 +46,12 @@ class Poker():
         
         #mostramos las manos
         for jg in jugadores:
+            jg.comprobar()
             jg.mostrar_hand()
+            
+        #TODO importoar jugada
+        
+       
             
         #mostramos estados
         for jg in jugadores:

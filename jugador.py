@@ -1,3 +1,4 @@
+import jugada
 class Jugador():
     
     def __init__(self,name="ds",dinero=1000):
@@ -36,3 +37,9 @@ class Jugador():
     def cambiar_estadoF(self):
         self.estado = "fold"
     #TODO: PENSAR EN EL ESTADO VIVO
+    
+    #jugada
+    def comprobar(self):
+        jugada.analizar2(self.hand)
+            
+    
